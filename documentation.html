@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="weblogo.png">
+ <title>Centre Supports</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geom:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+<!--TARA copy and paste here (START) -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script> 
+(function(){
+emailjs.init("x3ShtMp_Po7CPnzlu");
+})();
+</script> 
+<!--TARA copy and paste here (END) -->
+<link rel="stylesheet" href="mobile-responsive-additions.css">
+</head>
+<body class="documentation">
+   <style>
+     body.documentation .hero {
+  position: relative;
+  background-image: url('NationalPin.png');
+}
+  </style>
+<div id="pageContent">
+  <header class="navbar">
+    <a href="index.html">
+    <div class="logo">
+   <img src="centsupp.png" alt="Centre Supports Logo"> 
+    </div>
+    </a>
+    <nav class="nav-links">
+      <a href="mission2.html">Mission</a>
+      <a href="resources.html">Resources</a>
+      <a href="abusehotlines.html">Hotlines</a>
+      <a href="news.html">News</a>
+      <a href="documentation.html">Documentation</a>
+    </nav>
+<div class="nav-actions">
+<form class="search-bar" id="searchForm" action="/search" method="get">
+  <span class="material-symbols-outlined search-icon">search</span>
+  <input type="text"  id="searchInput" name="q" placeholder="Search...">
+</form>
+  <div class="pinned-container">
+
+  <a href="#" class="saved" id="pinButton">
+    PINNED
+    <svg class="pin-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <path d="M16 9V4l1-1V2H7v1l1 1v5l-3 3v1h6v7l1-1 1 1v-7h6v-1l-3-3z"/>
+    </svg>
+  </a>
+  </div>
+  </header>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const searchBar = document.querySelector(".search-bar");
+  const searchIcon = document.querySelector(".search-icon");
+  const form = document.getElementById("searchForm");
+  const input = document.getElementById("searchInput");
+  const loader = document.getElementById("pageLoader");
+
+  document.addEventListener('click', (e) => {
+    if (!searchBar.contains(e.target) && searchBar.classList.contains("active")) {
+      searchBar.classList.remove('active');
+    }
+  });
+  
+    const pages = [
+    { title: "Aging Services", keywords: ["aging","age","senior","seniors","elderly","retirement","retiree","older","nurse","old","ACAP","Eagle Valley","The Village","RSVP","retired"], url: "aging.html" },
+      { title: "Youth Services", keywords: ["child","children","youth","kids","young","adolescent","juvenile","teen","childcare","baby","babies","daycare","grand","childspace", "ymca", "bureau", "united way", "key"], url: "youth.html" },
+      { title: "Food Services", keywords: ["food","meal","meals","nutrition","groceries","pantry","kitchen","hunger","hungry","stomach","restaurant","food bank","faith","action","CPCA","commonFood","lion","pantry"], url: "food.html" },
+      { title: "Substance Abuse Services", keywords: ["drugs","drug","substance","help","narcotics","remission","recovery","joseph","applegate","crossroads","INC", "pinnacle"], url: "substance.html" },
+      { title: "Transportation Services", keywords: ["transport","transportation","bus","buses","transit","ride","travel","commute","cata","greyhound","megabus","active"], url: "transport.html" },
+      { title: "Abuse Hotlines", keywords: ["suicide","intervention","prevention","helpline","support","safe","988","crisis","assault","violence"], url: "abusehotlines.html" },
+      { title: "Clothing Services", keywords: ["clothing","clothes","attire","shirt","pants","shoes","Vincent","Mommy","goodwill","salvation army", "peace"], url: "clothing.html" },
+      { title: "Employment and Finance Services", keywords: ["employment","job","jobs","career","work","finance","money","income","CROG","CRCOG","careerlink","interfaith","liHeap","skills"], url: "finance.html" },
+      { title: "Physical Health Services", keywords: ["physical","health","healthcare","abuse","fitness","hospital","medical","medicine","wellness","doctor", "medics", "dental", "teeth", "back", "pain", "hurt", "heart","CVIM","public","nittany","orthodontics","orthodontist","pregnancy","clinic"], url: "physical.html" },
+      { title: "Housing Services", keywords: ["housing","house","home","apartment","rent","rental","lease","shelter","Out of the cold","transitions","land trust","authority"], url: "housing.html" },
+      { title: "Mental Health Services", keywords: ["mental","mind","psychological","therapy","treatment","wellness","awareness", "sad", "depression", "anxiety","alone","jana marie","community","mental illness","NAMI","psychiatry"], url: "mental.html" },
+      { title: "Volunteering Services", keywords: ["volunteer","volunteering","community service","help","discovery space","schlow","library","centre care","PVCA","Environment","AAUW","summer"], url: "volunteer.html" }
+  ];
+
+
+  const fuse = new Fuse(pages, {
+    keys: ["title","keywords"],
+    threshold: 0.4
+  });
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const query = input.value.trim();
+  if (!query) return;
+
+  const results = fuse.search(query);
+
+  // show loader ONLY here
+  loader.classList.add("active");
+
+  setTimeout(() => {
+    if (results.length > 0) {
+      window.location.assign(results[0].item.url);
+    } else {
+      loader.classList.remove("active"); // hide if no results
+      alert("No results found.");
+    }
+  }, 700);
+});
+
+});
+</script>
+
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    
+    <div class="hero-content">
+      <h1>
+       Documentation
+      </h1>
+    </div>
+    <div class="page-caption">
+      Photo: Nationals TSA Pin
+</div>
+  </section>
+  
+<!-- start of new stuff  -->
+   <section id="home" class="container">
+  <h1 style="text-align: center;">Documentation </h1>
+  <h2>Webmaster Team 2284-1</h2>
+  <h2>2026 National  Conference</h2> 
+  <h2>Gaylord Resort, Washington D.C.</h2>
+  <h3>Participants: 2284-1006430, 2284-1115677, 2284-1115684, 2284-1115713, 2284-1115721, 2284-1205092</h3>
+<!---Student Copyright Checklist and Work Log!
+  <br><img src="CVIM.png"<br>
+  -->
+</section>
+<section id="home" class="container">
+  <h1 style="text-align: center;">Citations </h1>
+   <div class="works-cited">
+    <ul>
+      <li>988 Lifeline. 988 Lifeline - If you need emotional support, reach out to the national mental health hotline: 988., https://988lifeline.org/. Accessed 23 December 2025.</li>
+      <li>Adult Transitional Care, https://adulttransitionalcare.com/. Accessed 20 March 2026.</li>
+      <li>“Anxiety/Depression Group.” Psychology Today, https://www.psychologytoday.com/us/groups/anxietydepression-group-state-college-pa/283840. Accessed 20 March 2026.</li>
+      <li>“APPRISE – Medicare/Medigap Counseling Program.” Statecollege.com, https://www.statecollege.com/business-directory/257355/apprise-medicare-medigap-counseling-program/#google_vignette. Accessed 15 October 2025.</li>
+      <li>Center for Community Resources - Butler, https://www.ccrinfo.org/. Accessed 15 October 2025.</li>
+      <li>“Central Pa Drug and Alcohol Counseling.” Crossroads Counseling, http://www.crossroadscounselinginc.com/services.html. Accessed 15 October 2025.</li>
+      <li>“Centre County Housing and Land Trust.” CCHLT, https://www.cchlt.org/. Accessed 20 March 2026.</li>
+      <li>Centre County Office of Aging | Centre County, PA - Official Website, https://centrecountypa.gov/342/Aging. Accessed 17 October 2025.</li>
+      <li>Centre Safe (formerly Center County Women's Resource Center), https://www.centresafe.org/. Accessed 15 October 2025.</li>
+      <li>Centre Volunteers in Medicine | Healthcare for the Uninsured, https://www.cvim.net/. Accessed 15 October 2025.</li>
+      <li>“Children & Youth Services | Centre County, PA - Official Website.” Centre County Government, https://centrecountypa.gov/323/Children-Youth-Services. Accessed 20 October 2025.</li>
+      <li>“Department of Health | Department of Health.” Commonwealth of Pennsylvania, https://www.pa.gov/agencies/health. Accessed 15 October 2025.</li>
+      <li>“Drug Rehab & Opioid Treatment Program (OTP) in State College, PA.” Pinnacle Treatment Centers, https://pinnacletreatment.com/location/pennsylvania/state-college/state-college-medical/?utm_source=Google&utm_medium=GMB_Profile&utm_campaign=GMB. Accessed 15 October 2025.</li>
+      <li>Goodwill Industries International, Inc. - Goodwill Industries International, https://www.goodwill.org/. Accessed 20 October 2025.</li>
+      <li>Jana Marie Foundation, https://janamariefoundation.org/. Accessed 15 October 2025.</li>
+      <li>“Mental Health and Psychiatry.” PennState Health, https://www.pennstatehealth.org/services-treatments/mental-health-psychiatry. Accessed 20 March 2026.</li>
+      <li>“Mental Health | Centre County, PA - Official Website.” Centre County Government, https://centrecountypa.gov/341/Mental-Health. Accessed 15 October 2025.</li>
+      <li>“Mount Nittany Health: Healthier People, Stronger Community, https://mountnittany.org/. Accessed 15 October 2025.</li>
+      <li>“PA CareerLink® - Welcome to PA CareerLink, https://www.pacareerlink.pa.gov/jponline/. Accessed 20 October 2025.</li>
+      <li>Pregnancy Resource Clinic, https://www.scprc.com/. Accessed 20 March 2026.</li>
+      <li>“RSVP (Retired and Senior Volunteer Program).” Centre County Pennsylvania, https://centrecountypa.gov/348/RSVP-Retired-and-Senior-Volunteer-Progra. Accessed 17 October 2025.</li>
+      <li>“Shelter & Independent Living.” Centre County Youth Service Bureau, 25 September 2025, https://ccysb.com/services/shelter-independent-living/. Accessed 20 October 2025.</li>
+      <li>Shugars, Karlene. “Drug & alcohol.” Central County Pennsylvania, https://centrecountypa.gov/330/Drug-Alcohol. Accessed 15 October 2025.</li>
+      <li>State College Orthodontics, https://statecollegeortho.com/. Accessed 20 March 2026.</li>
+      <li>“Support & Education.” National Alliance on Mental Illness (NAMI), https://www.nami.org/Support-Education/. Accessed 15 October 2025.</li>
+      <li>“volunteer_activism - Donation Dropoff.” Salvation Army, https://www.salvationarmyusa.org/donation-dropoff/. Accessed 20 October 2025.</li>
+      <li>“Welcome to Skills of Central PA.” Skills Enhancing Lives Together, https://skillsofcentralpa.org/. Accessed 20 March 2026.</li>
+      
+    </ul>
+  </div>
+      
+      <style>
+      .container {
+        display: flex;
+        flex-direction: column; /* THIS is the key fix */
+        align-items: center;     /* keeps everything centered */
+        text-align: center;
+        padding: 50px 20px;
+        max-width: 800px;
+        margin: 40px auto;
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        .container {
+        overflow: visible !important;
+        box-sizing: border-box;
+        width: calc(100% - 24px);
+}
+}
+        h1{
+          font-family: 'Oswald', sans-serif;
+        }
+        a button{
+          border: none;
+          background-color: #86c3e2;
+          padding: 5px 5px;
+          text-align: center;
+          text-decoration: none;
+          font-size: 16px;
+          font-family: 'Oswald', sans-serif;
+          border-radius: 8px;
+          inline: flex;
+        }
+        
+        .
+      </style>
+      <style>
+  .works-cited {
+    font-family: 'Oswald', sans-serif;
+    margin: 40px;
+  }
+
+  .works-cited h2 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  .works-cited ul {
+    list-style-type: none; /* removes default bullets */
+    padding: 0;
+  }
+
+  .works-cited li {
+    text-align: left;
+    margin-bottom: 1.2em;
+    text-indent: -1.5em;
+    padding-left: 1.5em;
+    line-height: 1.5;
+  }
+  .works-cited a {
+    text-decoration: none;
+  }
+
+  .works-cited a:hover {
+    text-decoration: underline;
+  }
+  .container {
+    text-align: center;
+    padding: 50px 20px;
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+  </style>
+<!---Student Copyright Checklist and Work Log!
+  <br><img src="CVIM.png"<br>
+  -->
+</section>
+<section id="home" class="container">
+<h1>Work Log</h1>
+<div class="work-log">
+  <iframe src="https://drive.google.com/file/d/1d7mZE0FmGcs8T49TmMNMnFxkdd9m0mRO/preview" width="640" height="480"></iframe>
+</div>
+</section>
+  <style>
+    .work-log {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+  }
+  </style>
+  <section id="home" class="container">
+  <h1>Logo Permissions</h1>
+  <div class="logo-permission">
+<iframe src="https://drive.google.com/file/d/17qXZvIU8U9jt0z66GjK2YfnuP8dc2KLS/preview" width="640" height="480"></iframe>
+    </div>
+    </section>
+
+    <style>
+    .logo-permission {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    }
+    h1{
+      text-align: center;
+    }
+    </style>
+  <section id="home" class="container">
+  <h1>Student Copyright Checklist</h1>
+  <div class="scc">
+<iframe src="https://drive.google.com/file/d/18abYzK0O7ZpTyjiTn9mZxw65HndOW-mv/preview" width="640" height="480"></iframe>
+    </div>
+    </section>
+
+    <style>
+    .scc {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    }
+    h1{
+      text-align: center;
+    }
+    </style>
+
+  <section id="home" class="container">
+  <h1>Photo/Video Consent Forms</h1>
+  <div class="consentforms">
+<iframe src="https://drive.google.com/file/d/1PkY_35XdVGE61Ioh7km9yI_0bLOOI77I/preview" width="640" height="480"></iframe>
+    </div>
+    </section>
+
+    <style>
+    .consentforms {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    }
+    h1{
+      text-align: center;
+    }
+    </style>
+    <button id="chatToggle">💬</button>
+
+<div id="chatContainer">
+  <button id="chatClose">✖</button>
+  
+  <iframe 
+    src="https://star7982luv-arch.github.io/centresupportschatbot/"
+    width="100%" 
+    height="100%" 
+    style="border: none;">
+  </iframe>
+</div>
+<script>
+const chatToggle = document.getElementById("chatToggle");
+const chatContainer = document.getElementById("chatContainer");
+const chatClose = document.getElementById("chatClose");
+
+// Open chat
+chatToggle.addEventListener("click", () => {
+  chatContainer.style.display = "block";
+  chatToggle.style.display = "none"; // hide icon
+});
+
+// Close chat
+chatClose.addEventListener("click", () => {
+  chatContainer.style.display = "none";
+  chatToggle.style.display = "block"; // show icon again
+});
+</script>
+<section class="hub-section">
+
+  <!-- LEFT SIDE -->
+  <div class="hub-left">
+    <h2>SUPPORT THE COMMUNITY</h2>
+    <p>
+      We strive to showcase accessible resources in Centre County that benefit all residents. 
+      <br> Support our community by contributing a resource to add to our library!
+    </p>
+
+   <button class="submit-btn" onclick="window.location.href='feedback.html'">
+  ADD YOUR RESOURCES →
+</button>
+  </div>
+  
+  <style>
+
+  </style>
+
+  <!-- RIGHT SIDE -->
+  <div class="hub-right">
+    <h2>JOIN OUR<br>SEASONAL NEWSLETTER</h2>
+
+    <form id="signupForm" class="signup-form">
+      <input type="email" placeholder="EMAIL ADDRESS" required>
+      <button type="submit">JOIN</button>
+    </form>
+  </div>
+
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- LEFT: Logo -->
+    <div class="footer-left">
+      <div class="logo-box">
+        <span>CENTRE<br>SUPPORTS</span>
+      </div>
+    </div>
+<style>
+  .footer-left img{
+    position: relative;
+    width: 150px;
+    height: 150px;
+  }
+</style>
+    <!-- CENTER: Links + Button -->
+    <div class="footer-center">
+      <div class="links">
+        <div class="col">
+          <a href="index.html">HOME</a>
+          <a href="resources.html">RESOURCES</a>
+        </div>
+        <div class="col">
+          <a href="news.html">NEWS</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=centrespprts@gmail.com" target="_blank">CONTACT</a>
+        </div>
+      </div>
+      </div>
+
+    <!-- RIGHT: Social + Copyright -->
+    <div class="footer-right">
+      <h3>CONNECT WITH CS</h3>
+      <div class="socials">
+     <a href="https://www.facebook.com/people/Centre-Supports/61586017081439/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://x.com/CentreSupports" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://www.instagram.com/centresupports/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/centre-supports-5114113a2/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://www.youtube.com/playlist?list=PLQtjomygFu7FzsSw1Zo_9mo25dHefECaw" target= "_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+<p>
+  © 2026 CS | 
+  <a href="privacy.html">Privacy Policy</a> | 
+  <a href="terms.html">Terms</a>
+</p>
+</div>
+
+  </div>
+</footer>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e){
+
+  e.preventDefault()
+
+  const email = this.querySelector("input").value
+
+  alert("Thanks for joining! " + email)
+
+  this.reset()
+
+})
+</script>
+ <script>
+    const navbar = document.querySelector('.navbar');
+
+  function handleScroll() {
+    if (window.pageYOffset > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll);
+  const searchBar = document.querySelector('.search-bar');
+const searchIcon = searchBar.querySelector('.search-icon');
+const searchInput = searchBar.querySelector('input');
+</script>
+<div id="pageLoader">
+  <div class="loader-content">
+  <img src="centrespprts.png" alt="logo">
+  <div class="spinner"></div>
+</div>
+</div>
+  
+</div> <!--END OF PAGE CONTENT DIV-->
+
+<div id="pageOverlay" class="page-overlay"></div>
+<div id="savedPanel" class="saved-panel">
+
+  <div class="saved-header">
+    <h3>Your Pinned Resources</h3>
+    <span id="closeSaved">Close</span>
+  </div>
+
+  <div class="saved-body">
+
+    <p>Pinned resources will appear here:</p>
+
+    <div id="savedItems"></div>
+
+    <div class="saved-email">
+      <input type="email" id="emailInput" placeholder="Email Address">
+      <button id="sendPins">Email Pinned Resources</button>
+    </div>
+
+  </div>
+
+</div>
+<style>
+.search-icon::before,
+.search-icon::after {
+  content: none !important;
+}
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+  @media(max-width: 768px){
+    .saved-email button{
+      appearance: none;
+  -webkit-appearance: none; /* iOS fix */
+    }
+    
+    .socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+  }
+  .no-scroll {
+  overflow: hidden;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+.saved-panel {
+  position: fixed;
+  top: 0;
+  right: 0; /* always anchored */
+
+  width: min(500px, calc(100dvw - 60px));
+  max-width: calc(100dvw - 60px);
+  height: 100vh;
+
+  background: white;
+  border-radius: 0;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+
+  transform: translateX(100%); /* hidden off screen */
+  transition: transform 0.6s ease;
+
+  z-index: 2000;
+}
+.work-log, .logo-permission, .scc, .consentforms {
+  overflow: visible;
+  width: 100%;
+}
+
+.work-log iframe,
+.logo-permission iframe,
+.scc iframe,
+.consentforms iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.works-cited {
+  overflow: visible;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.works-cited li {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+}
+.saved-panel.open {
+  transform: translateX(0); /* slide in */
+}
+
+#pageContent{
+  transition:transform 0.35s ease;
+}
+
+#pageContent.shift {
+  transform: translateX(-30px);
+}
+
+.page-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 0.3s ease;
+  z-index:1500;
+}
+.page-overlay{
+  transition: opacity 0.7s cubic-bezier(.22,1,.36,1);
+  transition-delay: 0.05s;
+}
+
+.page-overlay.show{
+  opacity:1;
+  visibility:visible;
+}
+</style>
+<script>
+const savedPanel = document.getElementById("savedPanel")
+const pinButton = document.getElementById("pinButton")
+const closeSaved = document.getElementById("closeSaved")
+const overlay = document.getElementById("pageOverlay")
+const page = document.getElementById("pageContent")
+
+let scrollPosition = 0;
+
+pinButton.addEventListener("click", e => {
+  e.preventDefault();
+
+  scrollPosition = window.scrollY;
+
+  document.body.style.position = "fixed";
+  document.body.style.top = `-${scrollPosition}px`;
+  document.body.style.width = "100%";
+
+  savedPanel.classList.add("open");
+  overlay.classList.add("show");
+  page.classList.add("shift");
+})
+
+closeSaved.addEventListener("click", closePanel)
+overlay.addEventListener("click", closePanel)
+
+function closePanel(){
+  savedPanel.classList.remove("open")
+  overlay.classList.remove("show")
+  page.classList.remove("shift")
+
+  // temporarily disable smooth scrolling (if any)
+  const scrollBehavior = document.documentElement.style.scrollBehavior
+  document.documentElement.style.scrollBehavior = "auto"
+
+  // restore body
+  document.body.style.position = ""
+  document.body.style.top = ""
+  document.body.style.width = ""
+
+  // instantly jump back WITHOUT animation
+  window.scrollTo(0, scrollPosition)
+
+  // restore scroll behavior
+  document.documentElement.style.scrollBehavior = scrollBehavior
+}
+
+function loadSaved(){
+
+  const savedItems = document.getElementById("savedItems")
+  const resources = JSON.parse(localStorage.getItem("pinnedItems")) || []
+
+  savedItems.innerHTML = ""
+
+  resources.forEach((r,index) => {
+
+    const div = document.createElement("div")
+    div.className = "saved-resource"
+
+    div.innerHTML = `
+      <a href="${r.url}" target="_blank">${r.title}</a>
+      <button class="delete-pin" data-index="${index}">✕</button>
+    `
+
+    savedItems.appendChild(div)
+
+  })
+}
+
+document.addEventListener("click", function(e){
+
+  if(e.target.classList.contains("delete-pin")){
+
+    let pins = JSON.parse(localStorage.getItem("pinnedItems")) || []
+
+    const index = parseInt(e.target.dataset.index, 10)
+    const removedItem = pins[index]
+
+    // remove safely
+    pins.splice(index, 1)
+    localStorage.setItem("pinnedItems", JSON.stringify(pins))
+
+    // only run if item exists (prevents crash)
+    if (removedItem && removedItem.url) {
+      document.querySelectorAll(".pin-item").forEach(btn => {
+        if (btn.dataset.url === removedItem.url) {
+          btn.classList.remove("pinned")
+        }
+      })
+    }
+
+    loadSaved()
+
+  }
+
+})
+
+document.querySelectorAll(".pin-item").forEach(btn=>{
+
+  btn.addEventListener("click", ()=>{
+
+    const title = btn.dataset.title
+    const url = btn.dataset.url
+
+    let pins = JSON.parse(localStorage.getItem("pinnedItems")) || []
+
+    const exists = pins.some(p => p.url === url)
+
+    if (exists) {
+  // UNPIN
+    pins = pins.filter(p => p.url !== url)
+    btn.classList.remove("pinned")
+}   else {
+  // PIN
+  pins.push({ title, url })
+  btn.classList.add("pinned")
+}
+
+    localStorage.setItem("pinnedItems", JSON.stringify(pins))
+
+    loadSaved()
+
+  })
+
+})
+
+loadSaved()
+
+
+</script>
+<script>
+let scrollPosition = 0;
+const savedPanel = document.getElementById("savedPanel")
+const pinButton = document.getElementById("pinButton")
+const closeSaved = document.getElementById("closeSaved")
+
+const overlay = document.getElementById("pageOverlay")
+const page = document.getElementById("pageContent")
+
+pinButton.addEventListener("click", e=>{
+  e.preventDefault()
+
+  scrollPosition = window.scrollY;
+
+  document.body.style.top = `-${scrollPosition}px`;
+  document.body.classList.add("no-scroll");
+
+  savedPanel.classList.add("open")
+  overlay.classList.add("show")
+  page.classList.add("shift")
+})
+
+closeSaved.addEventListener("click", closePanel)
+overlay.addEventListener("click", closePanel)
+
+function closePanel(){
+
+  savedPanel.classList.remove("open")
+  overlay.classList.remove("show")
+  page.classList.remove("shift")
+
+  if(document.body.classList.contains("no-scroll")){
+    document.body.classList.remove("no-scroll")
+    document.body.style.top = ""
+    window.scrollTo(0, scrollPosition)
+  }
+
+}
+
+function loadSaved(){
+
+  const savedItems = document.getElementById("savedItems")
+  const resources = JSON.parse(localStorage.getItem("pinnedItems")) || []
+
+  savedItems.innerHTML = ""
+
+  resources.forEach((r,index) => {
+
+    const div = document.createElement("div")
+    div.className = "saved-resource"
+
+    div.innerHTML = `
+      <a href="${r.url}" target="_blank">${r.title}</a>
+      <button class="delete-pin" data-index="${index}">✕</button>
+    `
+
+    savedItems.appendChild(div)
+
+  })
+}
+
+document.addEventListener("click", function(e){
+
+  if(e.target.classList.contains("delete-pin")){
+
+    let pins = JSON.parse(localStorage.getItem("pinnedItems")) || []
+    pins.splice(e.target.dataset.index,1)
+
+    localStorage.setItem("pinnedItems", JSON.stringify(pins))
+
+    loadSaved()
+
+  }
+
+})
+
+document.querySelectorAll(".pin-item").forEach(btn=>{
+
+  btn.addEventListener("click", ()=>{
+
+    const title = btn.dataset.title
+    const url = btn.dataset.url
+
+    let pins = JSON.parse(localStorage.getItem("pinnedItems")) || []
+
+    const exists = pins.some(p => p.url === url)
+
+    if(!exists){
+      pins.push({title,url})
+      btn.classList.add("pinned")
+    }
+
+    localStorage.setItem("pinnedItems", JSON.stringify(pins))
+
+    loadSaved()
+
+  })
+
+})
+
+loadSaved()
+
+
+</script>
+
+<!---EMAIL.JS SECTION (TARA 5) COPY AND PASTE)-->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+emailjs.init("x3ShtMp_Po7CPnzlu");
+})();
+</script>
+<script>
+const emailInput = document.getElementById("emailInput");
+const sendPins = document.getElementById("sendPins");
+
+sendPins.addEventListener("click", function(e){
+
+  e.preventDefault(); // IMPORTANT
+
+  const email = emailInput.value;
+
+  if(!email){
+    alert("Please enter an email address.");
+    return;
+  }
+
+  const pins = JSON.parse(localStorage.getItem("pinnedItems")) || [];
+
+  if(pins.length === 0){
+    alert("No pinned resources.");
+    return;
+  }
+
+  let resourceList = "";
+
+  pins.forEach(p=>{
+    resourceList += `${p.title} - ${p.url}\n`;
+  });
+
+  emailjs.send("service_1gljyes","template_bm2vwwj",{
+    to_email: email,
+    resources: resourceList
+  })
+  .then(function(response){
+    console.log("SUCCESS", response);
+    alert("Email sent!");
+  })
+  .catch(function(error){
+    console.log("FAILED", error);
+    alert("Email failed to send.");
+  });
+
+});
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+  const searchBar = document.querySelector('.search-bar');
+  const searchIcon = searchBar.querySelector('.search-icon');
+  const searchInput = searchBar.querySelector('input');
+
+  // Toggle search bar when clicking the icon
+  searchIcon.addEventListener('click', (e) => {
+    searchBar.classList.toggle('active');
+
+    if (searchBar.classList.contains('active')) {
+      searchInput.focus();
+    }
+
+    e.stopPropagation();
+  });
+
+  // Close search bar if click is outside
+  document.addEventListener('click', (e) => {
+    if (!searchBar.contains(e.target)) {
+      searchBar.classList.remove('active');
+    }
+  });
+
+});
+</script>
+<script src="script.js"></script>
+  
+  </body>
